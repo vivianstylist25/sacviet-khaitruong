@@ -4,479 +4,454 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sắc Việt Atelier — Khai Trương & Trải Nghiệm Personal Color</title>
-<meta name="description" content="Khai trương Sắc Việt Atelier — Đơn vị đầu tiên được cấp phép đào tạo & tư vấn Personal Color chuẩn Hàn Quốc tại Việt Nam. Đăng ký trải nghiệm test miễn phí!">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<meta name="description" content="Sắc Việt Atelier khai trương — Trải nghiệm phân tích màu sắc cá nhân chuẩn Hàn Quốc đầu tiên tại Việt Nam. Đăng ký miễn phí!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --navy:#1B2E70;--teal:#3D93AD;--pink:#E8A0BF;--peach:#F5C7A9;
-  --lavender:#B8C4E8;--cream:#FFF9F5;--gold:#C9A96E;
-  --text:#2D2D3A;--muted:#7A7A8E;--white:#FFFFFF;
+--navy:#1B2E70;--teal:#3D93AD;--peach:#F8E8D6;--lavender:#E8E0F0;
+--pink-soft:#F5D6E0;--blue-soft:#D6E5F5;--cream:#FDF8F3;--white:#FFFFFF;
+--text-primary:#1B2E70;--text-secondary:#5A6A8A;--text-light:#8A95AA;
+--gold:#C4953A;--green-soft:#E8F5E8;--green-text:#3A7A3A;
+--red-soft:#FFF0E8;--red-text:#C45A2A;
 }
 html{scroll-behavior:smooth}
-body{font-family:'Nunito',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
+body{font-family:'Nunito',sans-serif;color:var(--text-primary);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
 
-/* HERO */
+/* Hero */
 .hero{
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  position:relative;text-align:center;padding:40px 20px;
-  background:linear-gradient(165deg,#1B2E70 0%,#2A4494 30%,#3D6BAD 55%,#3D93AD 80%,#5BB5C5 100%);
-  overflow:hidden;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:2rem 1.5rem;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--blue-soft) 0%,var(--lavender) 25%,var(--pink-soft) 50%,var(--peach) 75%,var(--cream) 100%);
 }
 .hero::before{
-  content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 600px 400px at 20% 80%,rgba(232,160,191,0.25),transparent),
-    radial-gradient(ellipse 500px 500px at 80% 20%,rgba(245,199,169,0.2),transparent),
-    radial-gradient(ellipse 300px 300px at 50% 50%,rgba(184,196,232,0.15),transparent);
-  animation:auraPulse 8s ease-in-out infinite alternate;
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at 30% 40%,rgba(61,147,173,0.08) 0%,transparent 50%),
+             radial-gradient(circle at 70% 60%,rgba(196,149,58,0.06) 0%,transparent 50%);
+  animation:meshMove 20s ease-in-out infinite alternate;
 }
-@keyframes auraPulse{
-  0%{opacity:0.7;transform:scale(1)}
-  100%{opacity:1;transform:scale(1.05)}
-}
-.hero::after{
-  content:'';position:absolute;bottom:-2px;left:0;right:0;height:120px;
-  background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);
-}
-
+@keyframes meshMove{0%{transform:translate(0,0)}100%{transform:translate(-5%,3%)}}
+.hero-content{position:relative;z-index:1;max-width:720px}
 .hero-badge{
-  position:relative;z-index:2;
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,0.2);border-radius:30px;
-  padding:6px 18px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.9);
-  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;
-  animation:fadeDown 1s ease-out;
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.5rem;padding:.5rem 1.5rem;
+  border:1.5px solid var(--teal);border-radius:100px;background:rgba(255,255,255,0.6);backdrop-filter:blur(8px);
 }
-.hero-badge::before{content:'✦';font-size:10px;opacity:0.7}
-.hero-badge::after{content:'✦';font-size:10px;opacity:0.7}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:600;line-height:1.2;color:var(--navy);margin-bottom:1rem}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{font-size:clamp(.95rem,2vw,1.1rem);color:var(--text-secondary);max-width:560px;margin:0 auto 2.5rem}
 
-@keyframes fadeDown{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
-
-.hero-title{
-  position:relative;z-index:2;color:white;
-  font-family:'Playfair Display',serif;font-size:clamp(36px,7vw,64px);
-  font-weight:700;line-height:1.15;margin-bottom:8px;
-  animation:fadeUp 1s ease-out 0.2s both;
+/* Event info */
+.event-info{
+  display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;align-items:center;
+  margin-bottom:2.5rem;
 }
-.hero-title em{font-style:italic;color:var(--peach)}
+.event-date{
+  background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);border-radius:16px;padding:1.2rem 2rem;
+  border:1px solid rgba(61,147,173,0.15);text-align:center;
+}
+.event-date .day{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--navy);line-height:1}
+.event-date .month{font-size:.95rem;color:var(--teal);font-weight:600}
+.event-details{text-align:left;font-size:.9rem;color:var(--text-secondary);line-height:1.8}
+.event-details strong{color:var(--navy)}
 
-.hero-sub{
-  position:relative;z-index:2;color:rgba(255,255,255,0.85);
-  font-size:clamp(15px,2.5vw,20px);font-weight:500;margin-bottom:32px;
-  max-width:520px;line-height:1.6;
-  animation:fadeUp 1s ease-out 0.4s both;
+/* Countdown */
+.countdown{display:flex;gap:1rem;justify-content:center;margin-bottom:2.5rem}
+.countdown-item{text-align:center}
+.countdown-item .num{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);
+  background:rgba(255,255,255,0.7);border-radius:12px;padding:.4rem 1rem;display:block;
+  min-width:60px;backdrop-filter:blur(8px);border:1px solid rgba(27,46,112,0.08);
+}
+.countdown-item .lbl{font-size:.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;margin-top:.3rem}
+
+.cta-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--navy);color:var(--white);font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;
+  padding:1rem 2.5rem;border-radius:100px;text-decoration:none;
+  transition:all .3s ease;box-shadow:0 4px 20px rgba(27,46,112,0.25);
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(27,46,112,0.35)}
+
+/* Credential */
+.credential{
+  padding:4rem 1.5rem;text-align:center;
+  background:var(--white);border-top:1px solid rgba(27,46,112,0.06);border-bottom:1px solid rgba(27,46,112,0.06);
+}
+.credential-inner{max-width:640px;margin:0 auto}
+.credential-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:600;color:var(--navy);margin-bottom:.2rem}
+.credential-logo-sub{font-size:.8rem;color:var(--teal);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.2rem}
+.credential p{font-size:.95rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1.2rem}
+.credential-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,#EFF6FF,#F0E8F8);padding:.6rem 1.2rem;border-radius:100px;
+  font-size:.85rem;font-weight:600;color:var(--navy);
 }
 
-.hero-date-box{
-  position:relative;z-index:2;
-  background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,0.25);border-radius:16px;
-  padding:20px 36px;text-align:center;color:white;
-  animation:fadeUp 1s ease-out 0.6s both;
-}
-.hero-date-box .day{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;line-height:1}
-.hero-date-box .month{font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:0.9;margin-top:2px}
-.hero-date-box .time{font-size:13px;opacity:0.75;margin-top:6px}
-.hero-date-box .location{font-size:12px;opacity:0.65;margin-top:4px}
-
-.hero-cta{
-  position:relative;z-index:2;margin-top:28px;
-  animation:fadeUp 1s ease-out 0.8s both;
-}
-.hero-cta a{
-  display:inline-block;background:linear-gradient(135deg,var(--peach),var(--pink));
-  color:var(--navy);font-weight:800;font-size:15px;
-  padding:14px 36px;border-radius:50px;text-decoration:none;
-  box-shadow:0 4px 20px rgba(232,160,191,0.4);
-  transition:all 0.3s;letter-spacing:0.5px;
-}
-.hero-cta a:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(232,160,191,0.6)}
-
-/* SECTIONS */
-.section{padding:60px 20px;max-width:800px;margin:0 auto}
+/* Why attend */
+.why{padding:5rem 1.5rem;background:var(--cream)}
 .section-label{
-  font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
-  color:var(--teal);margin-bottom:8px;
+  font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:.5rem;text-align:center;
 }
-.section-heading{
-  font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,32px);
-  font-weight:700;color:var(--navy);margin-bottom:20px;line-height:1.3;
+.section-title{
+  font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:600;
+  color:var(--navy);text-align:center;margin-bottom:1rem;line-height:1.3;
 }
+.section-desc{font-size:.95rem;color:var(--text-secondary);text-align:center;max-width:640px;margin:0 auto 3rem;line-height:1.7}
+.section-desc strong{color:var(--navy)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:900px;margin:0 auto}
+.why-card{
+  background:var(--white);border-radius:16px;padding:2rem 1.5rem;
+  border:1px solid rgba(27,46,112,0.06);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(27,46,112,0.08)}
+.why-card-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+.why-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--navy);margin-bottom:.5rem}
+.why-card p{font-size:.88rem;color:var(--text-secondary);line-height:1.6}
 
-/* WHY ATTEND */
-.perks{display:grid;gap:16px;margin-top:24px}
-.perk{
-  background:white;border-radius:14px;padding:20px 24px;
-  border:1px solid rgba(61,147,173,0.1);
-  box-shadow:0 2px 8px rgba(0,0,0,0.03);
-  display:flex;gap:16px;align-items:flex-start;
-  transition:transform 0.2s,box-shadow 0.2s;
+/* Time Slots */
+.timeslots{
+  padding:5rem 1.5rem;
+  background:linear-gradient(180deg,var(--peach) 0%,var(--cream) 100%);
 }
-.perk:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.06)}
-.perk-icon{
-  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-  font-size:20px;flex-shrink:0;
+.slots-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;
+  max-width:560px;margin:0 auto 3rem;
 }
-.perk-icon.c1{background:linear-gradient(135deg,#EAD6F5,#D4E8F9)}
-.perk-icon.c2{background:linear-gradient(135deg,#FDEBD3,#FCE4EC)}
-.perk-icon.c3{background:linear-gradient(135deg,#D4F1E8,#E8F5FE)}
-.perk-icon.c4{background:linear-gradient(135deg,#FFF3CD,#FDEBD3)}
-.perk h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:3px}
-.perk p{font-size:13px;color:var(--muted);line-height:1.5}
+.slot-card{
+  background:var(--white);border-radius:16px;padding:1.5rem;text-align:center;
+  border:2px solid rgba(61,147,173,0.15);
+  transition:all .3s ease;cursor:pointer;
+}
+.slot-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 4px 16px rgba(61,147,173,0.12)}
+.slot-time{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--navy);margin-bottom:.3rem}
+.slot-status{
+  display:inline-block;font-size:.75rem;font-weight:700;padding:.25rem .8rem;border-radius:100px;
+  margin-top:.4rem;
+}
+.slot-status.hot{background:var(--red-soft);color:var(--red-text)}
+.slot-status.available{background:var(--green-soft);color:var(--green-text)}
 
-/* SCHEDULE */
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
-.slot{
-  background:white;border:2px solid rgba(61,147,173,0.12);border-radius:12px;
-  padding:16px 20px;text-align:center;transition:all 0.2s;cursor:default;
+/* Gifts */
+.gifts{
+  max-width:600px;margin:0 auto;background:var(--white);border-radius:16px;padding:2rem;
+  border:1px solid rgba(196,149,58,0.15);
 }
-.slot:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(61,147,173,0.12)}
-.slot .time-range{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--navy)}
-.slot .capacity{font-size:12px;color:var(--muted);margin-top:4px}
-.slot .tag{
-  display:inline-block;margin-top:8px;font-size:10px;font-weight:800;
-  padding:3px 10px;border-radius:20px;letter-spacing:0.5px;
-}
-.tag-open{background:#E8F5E9;color:#2E7D32}
-.tag-hot{background:#FFF3E0;color:#E65100}
+.gifts h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:var(--navy);margin-bottom:1.2rem;text-align:center}
+.gift-item{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;font-size:.9rem;color:var(--text-secondary)}
+.gift-item span:first-child{font-size:1.2rem}
 
-/* GIFT BOX */
-.gift-box{
-  background:linear-gradient(135deg,rgba(245,199,169,0.15),rgba(232,160,191,0.1));
-  border:1px solid rgba(232,160,191,0.2);border-radius:16px;
-  padding:28px;margin-top:28px;text-align:center;
+/* Register */
+.register{
+  padding:5rem 1.5rem;
+  background:var(--navy);color:var(--white);position:relative;overflow:hidden;
 }
-.gift-box h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin-bottom:12px}
-.gift-items{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
-.gift-item{
-  background:white;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;
-  color:var(--navy);border:1px solid rgba(27,46,112,0.08);
-  box-shadow:0 1px 4px rgba(0,0,0,0.03);
+.register::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(circle at 20% 80%,rgba(61,147,173,0.15) 0%,transparent 50%),
+             radial-gradient(circle at 80% 20%,rgba(196,149,58,0.1) 0%,transparent 50%);
 }
+.register-inner{position:relative;z-index:1;max-width:520px;margin:0 auto}
+.register .section-label{color:rgba(255,255,255,0.5)}
+.register .section-title{color:var(--white)}
+.register .section-desc{color:rgba(255,255,255,0.7)}
 
-/* FORM */
-.form-section{
-  background:linear-gradient(165deg,var(--navy) 0%,#2A4494 100%);
-  padding:60px 20px;text-align:center;
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:rgba(255,255,255,0.8);margin-bottom:.4rem}
+.form-group label .req{color:#F09595}
+.form-group .hint{font-size:.75rem;color:rgba(255,255,255,0.4);margin-top:.3rem}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:.8rem 1rem;border-radius:10px;border:1.5px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.06);color:var(--white);font-family:'Nunito',sans-serif;font-size:.9rem;
+  transition:border-color .3s;outline:none;
 }
-.form-section .section-label{color:var(--peach)}
-.form-section .section-heading{color:white}
-.form-card{
-  max-width:520px;margin:0 auto;background:white;border-radius:20px;
-  padding:32px 28px;box-shadow:0 12px 40px rgba(0,0,0,0.2);text-align:left;
-}
-.form-card label{
-  display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;margin-top:16px;
-}
-.form-card label:first-child{margin-top:0}
-.form-card input,.form-card select,.form-card textarea{
-  width:100%;padding:12px 14px;border:1.5px solid #E0E3EB;border-radius:10px;
-  font-family:'Nunito',sans-serif;font-size:14px;color:var(--text);
-  transition:border-color 0.2s;background:var(--cream);
-}
-.form-card input:focus,.form-card select:focus,.form-card textarea:focus{
-  outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(61,147,173,0.1);
-}
-.form-card textarea{resize:vertical;min-height:70px}
-.form-card .required{color:var(--pink)}
-.form-card .note{font-size:11px;color:var(--muted);margin-top:4px}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.3)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal)}
+.form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='rgba(255,255,255,0.5)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+.form-group select option{background:var(--navy);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:70px}
 
-.radio-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.radio-option{
-  position:relative;cursor:pointer;
+/* Time slot radio in form — 2x2 grid */
+.time-options{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.time-option{position:relative}
+.time-option input{position:absolute;opacity:0;pointer-events:none}
+.time-option label.time-label{
+  display:block;text-align:center;padding:.7rem .5rem;border-radius:10px;
+  border:1.5px solid rgba(255,255,255,0.12);cursor:pointer;font-size:.9rem;font-weight:600;
+  color:rgba(255,255,255,0.7);transition:all .3s;
 }
-.radio-option input{position:absolute;opacity:0;width:0;height:0}
-.radio-option span{
-  display:inline-block;padding:10px 18px;border:1.5px solid #E0E3EB;
-  border-radius:10px;font-size:13px;font-weight:600;color:var(--text);
-  background:white;transition:all 0.2s;
+.time-option input:checked + label.time-label{
+  border-color:var(--teal);background:rgba(61,147,173,0.15);color:var(--white);
 }
-.radio-option input:checked+span{
-  border-color:var(--teal);background:rgba(61,147,173,0.08);color:var(--teal);
-}
-.radio-option:hover span{border-color:var(--teal)}
+.time-option label.time-label:hover{border-color:rgba(255,255,255,0.3)}
 
 .submit-btn{
-  display:block;width:100%;margin-top:24px;padding:14px;border:none;
-  background:linear-gradient(135deg,var(--teal),#2A7B94);color:white;
-  font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;
-  border-radius:12px;cursor:pointer;transition:all 0.2s;
-  letter-spacing:0.5px;
+  width:100%;padding:1rem;border:none;border-radius:12px;cursor:pointer;
+  background:linear-gradient(135deg,var(--teal),#2A7A94);color:var(--white);
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;
+  transition:all .3s;box-shadow:0 4px 20px rgba(61,147,173,0.3);margin-top:.5rem;
 }
-.submit-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(61,147,173,0.3)}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(61,147,173,0.4)}
+.submit-note{text-align:center;font-size:.78rem;color:rgba(255,255,255,0.4);margin-top:1rem}
 
-.form-footer{text-align:center;margin-top:16px;font-size:12px;color:rgba(255,255,255,0.6)}
-
-/* FOOTER */
+/* Footer */
 .footer{
-  background:var(--navy);color:rgba(255,255,255,0.7);
-  padding:40px 20px;text-align:center;font-size:13px;line-height:1.8;
+  padding:2.5rem 1.5rem;text-align:center;font-size:.82rem;color:var(--text-light);
+  background:var(--white);border-top:1px solid rgba(27,46,112,0.06);
 }
-.footer strong{color:white}
-.footer a{color:var(--peach);text-decoration:none}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.3rem}
+.footer a{color:var(--teal);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer-copy{margin-top:1rem;font-size:.75rem;color:var(--text-light)}
 
-/* FLOATING CTA */
-.floating-cta{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-  z-index:100;
-  background:linear-gradient(135deg,var(--peach),var(--pink));
-  color:var(--navy);font-weight:800;font-size:14px;
-  padding:12px 28px;border-radius:50px;
-  box-shadow:0 4px 24px rgba(232,160,191,0.5);
-  text-decoration:none;
-  animation:floatPulse 3s ease-in-out infinite;
-  display:none;
+/* Sticky CTA */
+.sticky-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(27,46,112,0.95);backdrop-filter:blur(10px);
+  padding:.8rem 1.5rem;text-align:center;
+  transform:translateY(100%);transition:transform .4s ease;
+  border-top:1px solid rgba(61,147,173,0.2);
 }
-@keyframes floatPulse{
-  0%,100%{box-shadow:0 4px 24px rgba(232,160,191,0.5)}
-  50%{box-shadow:0 4px 32px rgba(232,160,191,0.8)}
-}
-
-/* BRAND STRIP */
-.brand-strip{
-  background:white;padding:32px 20px;text-align:center;
-  border-bottom:1px solid rgba(0,0,0,0.04);
-}
-.brand-strip .logo-text{
-  font-family:'Playfair Display',serif;font-size:28px;font-weight:700;
-  color:var(--navy);letter-spacing:1px;
-}
-.brand-strip .logo-sub{font-size:11px;color:var(--teal);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-top:2px}
-.brand-strip .tagline{font-size:13px;color:var(--muted);margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6}
-.brand-strip .cert-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:linear-gradient(135deg,rgba(61,147,173,0.08),rgba(184,196,232,0.12));
-  border:1px solid rgba(61,147,173,0.15);border-radius:8px;
-  padding:8px 16px;margin-top:16px;font-size:12px;font-weight:700;color:var(--navy);
+.sticky-cta.visible{transform:translateY(0)}
+.sticky-cta a{
+  color:var(--white);font-weight:700;font-size:.9rem;text-decoration:none;
+  display:inline-flex;align-items:center;gap:.4rem;
 }
 
-/* COUNTDOWN */
-.countdown{
-  display:flex;justify-content:center;gap:16px;margin-top:24px;
-  position:relative;z-index:2;
-  animation:fadeUp 1s ease-out 1s both;
-}
-.cd-unit{text-align:center;color:white}
-.cd-num{
-  font-family:'Playfair Display',serif;font-size:32px;font-weight:700;
-  background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,0.15);border-radius:12px;
-  width:56px;height:56px;display:flex;align-items:center;justify-content:center;
-}
-.cd-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;opacity:0.7;margin-top:4px}
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{opacity:0;animation:fadeUp .6s ease forwards}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
 
+/* Responsive */
 @media(max-width:600px){
-  .hero{padding:60px 20px 80px}
-  .slots{grid-template-columns:1fr}
-  .form-card{padding:24px 20px}
-  .radio-group{flex-direction:column}
-  .radio-option span{display:block;text-align:center}
-  .cd-num{width:48px;height:48px;font-size:26px}
-  .countdown{gap:10px}
+  .slots-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .why-grid{grid-template-columns:1fr}
+  .event-info{flex-direction:column;gap:1rem}
+  .countdown .num{font-size:1.5rem;min-width:48px}
+  .hero h1{font-size:2rem}
+}
+@media(max-width:380px){
+  .slots-grid{grid-template-columns:1fr}
+  .time-options{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="hero-badge">Sự Kiện Khai Trương</div>
-  <h1 class="hero-title">Khám phá <em>Sắc Màu</em><br>thuộc về bạn</h1>
-  <p class="hero-sub">Sắc Việt Atelier khai trương — Trải nghiệm phân tích màu sắc cá nhân chuẩn Hàn Quốc đầu tiên tại Việt Nam</p>
-  <div class="hero-date-box">
-    <div class="day">07</div>
-    <div class="month">Tháng Tư, 2026</div>
-    <div class="time">Thứ Ba · 09:00 – 17:00</div>
-    <div class="location">18A Ngô Tất Tố, Hà Nội</div>
-  </div>
-  <div class="countdown" id="countdown">
-    <div class="cd-unit"><div class="cd-num" id="cd-days">7</div><div class="cd-label">Ngày</div></div>
-    <div class="cd-unit"><div class="cd-num" id="cd-hours">0</div><div class="cd-label">Giờ</div></div>
-    <div class="cd-unit"><div class="cd-num" id="cd-mins">0</div><div class="cd-label">Phút</div></div>
-  </div>
-  <div class="hero-cta">
-    <a href="#register">Đăng Ký Trải Nghiệm Miễn Phí →</a>
-  </div>
-</div>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge animate">Sự Kiện Khai Trương</div>
+    <h1 class="animate delay-1">Khám phá <em>Sắc Màu</em> thuộc về bạn</h1>
+    <p class="hero-sub animate delay-2">Sắc Việt Atelier khai trương — Trải nghiệm phân tích màu sắc cá nhân chuẩn Hàn Quốc đầu tiên tại Việt Nam</p>
+    
+    <div class="event-info animate delay-2">
+      <div class="event-date">
+        <div class="day">07</div>
+        <div class="month">Tháng Tư, 2026</div>
+      </div>
+      <div class="event-details">
+        <div>Thứ Ba · 09:00 – 17:00</div>
+        <div><strong>18A Ngô Tất Tố, Hà Nội</strong></div>
+      </div>
+    </div>
 
-<!-- BRAND INTRO -->
-<div class="brand-strip">
-  <div class="logo-text">Sắc Việt</div>
-  <div class="logo-sub">Personal Color Vietnam</div>
-  <p class="tagline">Đơn vị đầu tiên và duy nhất tại Việt Nam được Hội đồng Màu sắc Hàn Quốc (K-CISA) cấp phép chính thức đào tạo và cấp chứng chỉ quốc tế về Personal Color.</p>
-  <div class="cert-badge">🇰🇷 Được cấp phép bởi Korean Color Council (K-CISA)</div>
-</div>
+    <div class="countdown animate delay-3" id="countdown">
+      <div class="countdown-item"><span class="num" id="cd-days">0</span><div class="lbl">Ngày</div></div>
+      <div class="countdown-item"><span class="num" id="cd-hours">0</span><div class="lbl">Giờ</div></div>
+      <div class="countdown-item"><span class="num" id="cd-mins">0</span><div class="lbl">Phút</div></div>
+    </div>
+
+    <a href="#register" class="cta-btn animate delay-4">Đăng Ký Trải Nghiệm Miễn Phí →</a>
+  </div>
+</section>
+
+<!-- CREDENTIAL -->
+<section class="credential">
+  <div class="credential-inner">
+    <div class="credential-logo">Sắc Việt</div>
+    <div class="credential-logo-sub">Personal Color Vietnam</div>
+    <p>Đơn vị đầu tiên và duy nhất tại Việt Nam được Hội đồng Màu sắc Hàn Quốc (K-CISA) cấp phép chính thức đào tạo và cấp chứng chỉ quốc tế về Personal Color.</p>
+    <div class="credential-badge">🇰🇷 Được cấp phép bởi Korean Color Council (K-CISA)</div>
+  </div>
+</section>
 
 <!-- WHY ATTEND -->
-<div class="section">
+<section class="why">
   <div class="section-label">Tại sao bạn nên đến?</div>
-  <h2 class="section-heading">Nhận diện tông màu chuẩn — Thay đổi cách bạn nhìn chính mình</h2>
-  <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:8px">
-    Ngày khai trương Sắc Việt Atelier là cơ hội duy nhất để bạn được trải nghiệm <strong style="color:var(--navy)">test Personal Color miễn phí</strong> cùng chuyên gia được chứng nhận quốc tế — trong không gian studio ánh sáng chuẩn Hàn Quốc.
-  </p>
-
-  <div class="perks">
-    <div class="perk">
-      <div class="perk-icon c1">🎨</div>
-      <div>
-        <h3>Test Personal Color cùng chuyên gia</h3>
-        <p>Phân tích 4 mùa (Spring/Summer/Autumn/Winter) theo phương pháp chuẩn Hàn Quốc, bản địa hóa cho da Việt Nam</p>
-      </div>
+  <h2 class="section-title">Nhận diện tông màu chuẩn —<br>Thay đổi cách bạn nhìn chính mình</h2>
+  <p class="section-desc">Ngày khai trương Sắc Việt Atelier là cơ hội duy nhất để bạn được trải nghiệm <strong>test Personal Color miễn phí</strong> cùng chuyên gia được chứng nhận quốc tế — trong không gian studio ánh sáng chuẩn Hàn Quốc.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-card-icon">🎨</span>
+      <h3>Test Personal Color cùng chuyên gia</h3>
+      <p>Phân tích 4 mùa (Spring/Summer/Autumn/Winter) theo phương pháp chuẩn Hàn Quốc, bản địa hóa cho da Việt Nam</p>
     </div>
-    <div class="perk">
-      <div class="perk-icon c2">💡</div>
-      <div>
-        <h3>Biết ngay tông màu nào "nâng tầm" bạn</h3>
-        <p>Son, tóc, trang phục, phụ kiện — chỉ cần đúng màu, mọi thứ đều khác</p>
-      </div>
+    <div class="why-card">
+      <span class="why-card-icon">💡</span>
+      <h3>Biết ngay tông màu nào "nâng tầm" bạn</h3>
+      <p>Son, tóc, trang phục, phụ kiện — chỉ cần đúng màu, mọi thứ đều khác</p>
     </div>
-    <div class="perk">
-      <div class="perk-icon c3">🏠</div>
-      <div>
-        <h3>Tham quan studio chuẩn Hàn Quốc</h3>
-        <p>Không gian ánh sáng chuẩn chuyên dụng đầu tiên tại Việt Nam, thiết kế riêng cho phân tích màu sắc</p>
-      </div>
+    <div class="why-card">
+      <span class="why-card-icon">🏠</span>
+      <h3>Tham quan studio chuẩn Hàn Quốc</h3>
+      <p>Không gian ánh sáng chuẩn chuyên dụng đầu tiên tại Việt Nam, thiết kế riêng cho phân tích màu sắc</p>
     </div>
-    <div class="perk">
-      <div class="perk-icon c4">🎁</div>
-      <div>
-        <h3>Quà tặng & ưu đãi khai trương</h3>
-        <p>Mỗi khách đều nhận quà tặng đặc biệt + voucher ưu đãi trải nghiệm dịch vụ chính thức</p>
-      </div>
+    <div class="why-card">
+      <span class="why-card-icon">🎁</span>
+      <h3>Quà tặng & ưu đãi khai trương</h3>
+      <p>Mỗi khách đều nhận quà tặng đặc biệt + voucher ưu đãi trải nghiệm dịch vụ chính thức</p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- TIME SLOTS -->
-<div class="section" style="padding-top:0">
+<!-- TIME SLOTS — 2x2 layout, no capacity text -->
+<section class="timeslots">
   <div class="section-label">Chọn khung giờ</div>
-  <h2 class="section-heading">Số lượng có hạn — Đăng ký giữ chỗ ngay</h2>
-  <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:4px">
-    Do không gian studio giới hạn, mỗi khung giờ chỉ đón tối đa <strong style="color:var(--navy)">6 khách</strong> để đảm bảo trải nghiệm tốt nhất.
-  </p>
-  <div class="slots">
-    <div class="slot">
-      <div class="time-range">09:00 – 10:30</div>
-      <div class="capacity">Tối đa 6 khách</div>
-      <div class="tag tag-hot">HOT — Ít chỗ</div>
+  <h2 class="section-title">Số lượng có hạn — Đăng ký giữ chỗ ngay</h2>
+  <p class="section-desc">Do không gian studio giới hạn, số lượng khách mỗi khung giờ có hạn để đảm bảo trải nghiệm tốt nhất.</p>
+
+  <div class="slots-grid">
+    <div class="slot-card">
+      <div class="slot-time">09:00 – 10:30</div>
+      <span class="slot-status hot">HOT — Ít chỗ</span>
     </div>
-    <div class="slot">
-      <div class="time-range">10:30 – 12:00</div>
-      <div class="capacity">Tối đa 6 khách</div>
-      <div class="tag tag-open">Còn chỗ</div>
+    <div class="slot-card">
+      <div class="slot-time">10:30 – 12:00</div>
+      <span class="slot-status available">Còn chỗ</span>
     </div>
-    <div class="slot">
-      <div class="time-range">13:30 – 15:00</div>
-      <div class="capacity">Tối đa 6 khách</div>
-      <div class="tag tag-open">Còn chỗ</div>
+    <div class="slot-card">
+      <div class="slot-time">13:30 – 15:00</div>
+      <span class="slot-status available">Còn chỗ</span>
     </div>
-    <div class="slot">
-      <div class="time-range">15:00 – 16:30</div>
-      <div class="capacity">Tối đa 6 khách</div>
-      <div class="tag tag-open">Còn chỗ</div>
+    <div class="slot-card">
+      <div class="slot-time">15:00 – 16:30</div>
+      <span class="slot-status available">Còn chỗ</span>
     </div>
   </div>
 
-  <!-- GIFT -->
-  <div class="gift-box">
+  <!-- Gifts -->
+  <div class="gifts">
     <h3>🎁 Quà tặng cho mỗi khách tham dự</h3>
-    <p style="font-size:13px;color:var(--muted);margin-top:4px">Không bốc thăm, không điều kiện — ai đến đều có!</p>
-    <div class="gift-items">
-      <div class="gift-item">🃏 Sắc Card — Bảng màu cá nhân mini</div>
-      <div class="gift-item">🎟️ Voucher giảm 30% dịch vụ chính thức</div>
-      <div class="gift-item">📖 Cẩm nang Personal Color cơ bản</div>
-    </div>
+    <p style="text-align:center;font-size:.85rem;color:var(--text-light);margin-bottom:1rem">Không bốc thăm, không điều kiện — ai đến đều có!</p>
+    <div class="gift-item"><span>🃏</span> Sắc Card — Bảng màu cá nhân mini</div>
+    <div class="gift-item"><span>🎟️</span> Voucher giảm 30% dịch vụ chính thức</div>
+    <div class="gift-item"><span>📖</span> Cẩm nang Personal Color cơ bản</div>
   </div>
-</div>
+</section>
 
-<!-- REGISTRATION FORM -->
-<div class="form-section" id="register">
-  <div class="section-label">Đăng ký tham dự</div>
-  <h2 class="section-heading">Giữ chỗ trải nghiệm Personal Color — Miễn phí</h2>
+<!-- REGISTER FORM -->
+<section class="register" id="register">
+  <div class="register-inner">
+    <div class="section-label">Đăng ký tham dự</div>
+    <h2 class="section-title">Giữ chỗ trải nghiệm Personal Color — Miễn phí</h2>
 
-  <div class="form-card">
-    <label>Họ và tên <span class="required">*</span></label>
-    <input type="text" placeholder="Nguyễn Văn A" required>
-
-    <label>Số điện thoại <span class="required">*</span></label>
-    <input type="tel" placeholder="0961 269 858">
-
-    <label>Email</label>
-    <input type="email" placeholder="email@example.com">
-    <div class="note">Để nhận xác nhận đặt lịch và nhắc nhở trước sự kiện</div>
-
-    <label>Chọn khung giờ mong muốn <span class="required">*</span></label>
-    <div class="radio-group">
-      <label class="radio-option"><input type="radio" name="slot" value="1"><span>09:00 – 10:30</span></label>
-      <label class="radio-option"><input type="radio" name="slot" value="2"><span>10:30 – 12:00</span></label>
-      <label class="radio-option"><input type="radio" name="slot" value="3"><span>13:30 – 15:00</span></label>
-      <label class="radio-option"><input type="radio" name="slot" value="4"><span>15:00 – 16:30</span></label>
-    </div>
-
-    <label>Bạn biết đến Sắc Việt qua đâu?</label>
-    <select>
-      <option value="">— Chọn —</option>
-      <option>Workshop CEOHN9 ngày 02/04</option>
-      <option>Facebook / Instagram</option>
-      <option>Bạn bè giới thiệu</option>
-      <option>TikTok</option>
-      <option>Khác</option>
-    </select>
-
-    <label>Bạn muốn biết thêm điều gì?</label>
-    <textarea placeholder="VD: Muốn tìm hiểu khoá học, dịch vụ tư vấn, hợp tác B2B..."></textarea>
-
-    <button class="submit-btn" type="button" onclick="handleSubmit()">✨ Đăng Ký Giữ Chỗ</button>
-    <div class="note" style="text-align:center;margin-top:10px">Hoàn toàn miễn phí · Xác nhận qua SMS/Zalo trong 24h</div>
+    <form id="regForm" style="margin-top:2rem">
+      <div class="form-group">
+        <label>Họ và tên <span class="req">*</span></label>
+        <input type="text" name="name" placeholder="Nguyễn Văn A" required>
+      </div>
+      <div class="form-group">
+        <label>Số điện thoại <span class="req">*</span></label>
+        <input type="tel" name="phone" placeholder="0912 345 678" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="email@example.com">
+        <div class="hint">Để nhận xác nhận đặt lịch và nhắc nhở trước sự kiện</div>
+      </div>
+      <div class="form-group">
+        <label>Chọn khung giờ mong muốn <span class="req">*</span></label>
+        <div class="time-options">
+          <div class="time-option">
+            <input type="radio" name="timeslot" id="t1" value="09:00 – 10:30" required>
+            <label for="t1" class="time-label">09:00 – 10:30</label>
+          </div>
+          <div class="time-option">
+            <input type="radio" name="timeslot" id="t2" value="10:30 – 12:00">
+            <label for="t2" class="time-label">10:30 – 12:00</label>
+          </div>
+          <div class="time-option">
+            <input type="radio" name="timeslot" id="t3" value="13:30 – 15:00">
+            <label for="t3" class="time-label">13:30 – 15:00</label>
+          </div>
+          <div class="time-option">
+            <input type="radio" name="timeslot" id="t4" value="15:00 – 16:30">
+            <label for="t4" class="time-label">15:00 – 16:30</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Bạn biết đến Sắc Việt qua đâu?</label>
+        <select name="source">
+          <option value="">— Chọn —</option>
+          <option>Workshop CEOHN9 ngày 02/04</option>
+          <option>Facebook / Instagram</option>
+          <option>Bạn bè giới thiệu</option>
+          <option>TikTok</option>
+          <option>Khác</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Bạn muốn biết thêm điều gì?</label>
+        <textarea name="note" placeholder=""></textarea>
+      </div>
+      <button type="submit" class="submit-btn">✨ Đăng Ký Giữ Chỗ</button>
+      <div class="submit-note">Hoàn toàn miễn phí · Xác nhận qua SMS/Zalo trong 24h</div>
+    </form>
   </div>
-
-  <div class="form-footer">
-    Sắc Việt Atelier · 18A Ngô Tất Tố, Hà Nội · Hotline: 0961.269.858<br>
-    sacvietatelier@gmail.com · @sacvietatelier
-  </div>
-</div>
+</section>
 
 <!-- FOOTER -->
-<div class="footer">
-  <strong>Sắc Việt — Personal Color Vietnam</strong><br>
-  18A Ngô Tất Tố, Hà Nội · Hotline: <a href="tel:0961269858">0961.269.858</a><br>
-  <a href="https://instagram.com/sacvietatelier">@sacvietatelier</a> · <a href="mailto:sacvietatelier@gmail.com">sacvietatelier@gmail.com</a><br><br>
-  <span style="font-size:11px;opacity:0.5">© 2026 Sắc Việt Atelier. All rights reserved.</span>
-</div>
+<footer class="footer">
+  <div class="footer-brand">Sắc Việt — Personal Color Vietnam</div>
+  <div>18A Ngô Tất Tố, Hà Nội · Hotline: <a href="tel:0961269858">0961.269.858</a></div>
+  <div><a href="https://instagram.com/sacvietatelier" target="_blank">@sacvietatelier</a> · <a href="mailto:sacvietatelier@gmail.com">sacvietatelier@gmail.com</a></div>
+  <div class="footer-copy">© 2026 Sắc Việt Atelier. All rights reserved.</div>
+</footer>
 
-<a class="floating-cta" href="#register" id="floatingCta">Đăng Ký Ngay →</a>
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="#register">Đăng Ký Ngay →</a>
+</div>
 
 <script>
 // Countdown
-function updateCountdown(){
-  const target=new Date('2026-04-07T09:00:00+07:00');
-  const now=new Date();
-  const diff=target-now;
-  if(diff<=0)return;
-  const d=Math.floor(diff/86400000);
-  const h=Math.floor((diff%86400000)/3600000);
-  const m=Math.floor((diff%3600000)/60000);
-  document.getElementById('cd-days').textContent=d;
-  document.getElementById('cd-hours').textContent=h;
-  document.getElementById('cd-mins').textContent=m;
-}
-updateCountdown();
-setInterval(updateCountdown,60000);
+(function(){
+  const target=new Date('2026-04-07T09:00:00+07:00').getTime();
+  function update(){
+    const now=Date.now(),diff=target-now;
+    if(diff<=0){document.getElementById('countdown').innerHTML='<p style="color:var(--teal);font-weight:700">Sự kiện đang diễn ra!</p>';return}
+    const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);
+    document.getElementById('cd-days').textContent=d;
+    document.getElementById('cd-hours').textContent=h;
+    document.getElementById('cd-mins').textContent=m;
+  }
+  update();setInterval(update,60000);
+})();
 
-// Floating CTA
-window.addEventListener('scroll',()=>{
-  const cta=document.getElementById('floatingCta');
-  if(window.scrollY>600){cta.style.display='block'}else{cta.style.display='none'}
+// Sticky CTA
+(function(){
+  const el=document.getElementById('stickyCta');
+  const reg=document.getElementById('register');
+  function check(){
+    const rect=reg.getBoundingClientRect();
+    el.classList.toggle('visible',window.scrollY>600 && rect.top>window.innerHeight);
+  }
+  window.addEventListener('scroll',check,{passive:true});
+})();
+
+// Form submit placeholder
+document.getElementById('regForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  alert('Cảm ơn bạn đã đăng ký! Sắc Việt sẽ xác nhận qua SMS/Zalo trong 24h.');
+  this.reset();
 });
-
-// Form submit
-function handleSubmit(){
-  alert('Cảm ơn bạn đã đăng ký! Sắc Việt sẽ liên hệ xác nhận qua SMS/Zalo trong 24h.');
-}
 </script>
-
 </body>
 </html>
